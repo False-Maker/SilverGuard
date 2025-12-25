@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\voice\recorder.py
+# hypothesis_version: 6.148.7
+
+[b'\x00', 0.1, 1000.0, 100, 500, 1000, 1024, 1200, 16000, 32767, 'VAD 不可用，将使用简单的音量检测', 'channels', 'chunk_size', 'int16', 'little', 'low', 'numpy 未安装，无法处理音频数据', 'sample_rate', 'senior_max_silence', '停止录音', '录音已在进行中', '录音未启动，无法监听音频包', '录音结束，发送剩余音频', '检测到语音开始', '音频队列已满，跳过当前数据块']

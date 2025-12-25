@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\model\client.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.2, 0.85, 3000, '-', '</answer>', '</think>', '<answer>', '<think>', '=', 'EMPTY', 'assistant', 'autoglm-phone-9b', 'cn', 'content', 'current_app', 'do(action=', 'finish(message=', 'image_url', 'role', 'system', 'text', 'type', 'url', 'user']

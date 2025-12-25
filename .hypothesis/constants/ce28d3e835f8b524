@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\agent.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.1, 0.9, 300, '\n\n⚠️  用户中断，退出语音交互\n', '-', '=', 'INTENT_MODEL', 'INTENT_MODEL_API_KEY', 'INTENT_MODEL_NAME', '_metadata', 'action', 'adb', 'asr', 'block', 'chat', 'connection', 'content', 'device', 'do', 'done', 'exit', 'finish', 'glm-4-flash', 'message', 'network', 'quit', 'recognize', 'request', 'speech', 'stop', 'thought', 'timeout', 'type', '✅ 任务执行完成，继续监听...', '任务完成', '停止', '停止语音', '录音已停止\n', '操作已取消，请放心。', '结束', '继续监听...\n', '网络', '网络好像有点问题，我正在重试，请稍等。', '设备', '设备连接有问题，请检查手机连接。', '识别', '语音交互已结束', '语音交互已结束\n', '语音识别遇到问题，请再说一遍。', '请求', '超时', '达到最大步数限制', '连接', '退出', '退出语音', '遇到了一些问题，我正在处理，请稍等。', '🎉 ', '🎤 检测到语音，正在识别...', '🎤 语音交互模式已启动']

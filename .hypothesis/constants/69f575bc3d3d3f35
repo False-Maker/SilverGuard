@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\voice\interface.py
+# hypothesis_version: 6.148.7
+
+[0.1, 10.0, 1600, 16000, 'ConnectionError', 'Exception', 'TimeoutError', 'ValueError', 'alibaba', 'alibaba_asr_config', 'dialect_config', 'empty', 'error', 'network', 'success', 'timeout', '上海话', '东北话', '伊', '佢', '侬', '咋', '咗', '哈', '唔', '喺', '嘅', '嘛', '噻', '四川话', '干啥', '抱歉，没有识别到语音内容，请重新说话。', '抱歉，识别超时，请重新说话。', '抱歉，语音识别遇到问题，请稍后再试。', '撒', '整', '整啥', '普通话', '空', '粤语', '系', '网络', '老好', '超时', '阿拉']

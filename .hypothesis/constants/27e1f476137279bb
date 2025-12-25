@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\suppress_warnings.py
+# hypothesis_version: 6.148.7
+
+['.*pkg_resources.*', 'PYTHONWARNINGS', '__main__', 'ignore', 'webrtcvad']

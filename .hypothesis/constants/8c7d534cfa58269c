@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\config\config.py
+# hypothesis_version: 6.148.7
+
+[-20.0, 0.0, 0.2, 0.5, 0.85, 2.0, 100, 800, 1024, 1200, 3000, 16000, 'aliyun', 'autoglm-phone', 'cantonese', 'cn', 'cn-shanghai', 'dialect_config', 'mandarin', 'patient', 'pcm', 'shanghainese', 'sichuanese', 'zh-CN', '上海话', '东北话', '了', '他', '你', '佢', '咗', '喺', '嘅', '四川话', '在', '我', '普通话', '的', '粤语']

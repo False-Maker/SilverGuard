@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\voice\aliyun_asr_http.py
+# hypothesis_version: 6.148.7
+
+[200, 300, 3600, 16000, '%Y-%m-%dT%H:%M:%SZ', ',', '/', '/v1/transcription', ':', 'COMPLETED', 'Content-Type', 'ERROR', 'ExpireTime', 'FAILED', 'GET', 'Id', 'POST', 'SUCCESS', 'Token', 'Unknown error', 'X-Acs-Access-Key-Id', 'X-Acs-Date', 'X-Acs-Signature', 'X-NLS-Token', 'access_key_id', 'access_key_secret', 'app_key', 'appkey', 'application/json', 'audio_data', 'cn-beijing', 'cn-hangzhou', 'cn-shanghai', 'cn-shenzhen', 'enable_punctuation', 'enable_word_time', 'endpoint', 'error_message', 'format', 'http', 'message', 'pcm', 'sample_rate', 'sentences', 'status', 'task_id', 'text', 'timeout', 'transcription', 'utf-8']

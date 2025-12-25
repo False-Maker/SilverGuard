@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\xctest\connection.py
+# hypothesis_version: 6.148.7
+
+[200, 201, '-', '-k', '-ln', '-u', '/', ': ', 'DeviceName', 'ProductType', 'ProductVersion', 'SUCCESS', 'already paired', 'capabilities', 'connected', 'idevice_id', 'ideviceinfo', 'idevicepair', 'ios_version', 'model', 'name', 'network', 'pair', 'sessionId', 'session_started', 'usb', 'value']

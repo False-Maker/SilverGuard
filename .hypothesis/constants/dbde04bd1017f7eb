@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\config\config.py
+# hypothesis_version: 6.148.7
+
+[-20.0, 0.0, 0.2, 0.5, 0.85, 2.0, 100, 800, 1024, 1200, 3000, 3600, 16000, '-20.0', '0.5', '1024', '1200', '16000', 'ALIBABA_ASR_APP_KEY', 'ALIBABA_ASR_REGION', 'ASR_PROVIDER', 'AUDIO_CHUNK_SIZE', 'AUDIO_SAMPLE_RATE', 'CURRENT_DIALECT', 'SENIOR_MAX_SILENCE', 'alibaba', 'auto', 'autoglm-phone', 'cantonese', 'cn', 'cn-shanghai', 'dialect_config', 'fujian', 'hakka', 'henan', 'hunan', 'jiangxi', 'mandarin', 'northeastern', 'patient', 'pcm', 'shaanxi', 'shandong', 'shanghainese', 'sichuanese', 'taiwanese', 'true', 'zh-CN', '上海话', '不', '东北话', '了', '什么', '他', '伊', '你', '佢', '侬', '做', '做什么', '台湾话', '吧', '呢', '咋', '咗', '哈', '唔', '啊', '喺', '嘅', '嘛', '噻', '四川话', '在', '客家话', '山东话', '干啥', '很好', '怎么', '我们', '撒', '整', '整啥', '是', '普通话', '江西话', '河南话', '湖南话', '的', '福建话', '粤语', '系', '老好', '阿拉', '陕西话']

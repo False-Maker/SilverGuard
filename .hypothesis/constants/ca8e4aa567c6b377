@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\voice\tts_engine.py
+# hypothesis_version: 6.148.7
+
+[0.9, 150, 'TTS: 文本为空，跳过播放', 'chinese', 'pyttsx3 TTS 引擎初始化成功', 'rate', 'tts_rate', 'tts_volume', 'voice', 'voices', 'volume', 'zh', '未找到中文语音，将使用默认语音', '没有可用的 TTS 引擎，将使用空实现']

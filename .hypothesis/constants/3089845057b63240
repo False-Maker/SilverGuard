@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\adb\device.py
+# hypothesis_version: 6.148.7
+
+[1000, 2000, 3000, '-c', '-p', '-s', '1', '4', 'KEYCODE_HOME', 'System Home', 'adb', 'dumpsys', 'input', 'keyevent', 'mCurrentFocus', 'mFocusedApp', 'monkey', 'shell', 'swipe', 'tap', 'utf-8', 'window']

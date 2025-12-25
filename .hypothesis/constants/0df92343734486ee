@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\voice\audio_preprocessor.py
+# hypothesis_version: 6.148.7
+
+[0.0, 1e-10, 0.8, 1000, 5000, 8000, 16000, 32767, 'fair', 'good', 'inf', 'low', 'numpy未安装，跳过音频预处理', 'numpy未安装，音频预处理功能将受限', 'poor', 'quality', 'sample_rate', 'snr', 'suggestions', 'unknown', 'volume', '声音太小，请靠近麦克风', '声音较小，请靠近麦克风', '无法评估音频质量', '环境噪音较大，请到安静的地方', '环境有些噪音，建议到更安静的地方', '音频数据为空']

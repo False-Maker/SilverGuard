@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent\optimized\performance_monitor.py
+# hypothesis_version: 6.148.7
+
+[0.0, 100, 1000, '=', 'Processing Methods:', 'Response Times:', 'action', 'block', 'chat', 'confidence', 'current_app', 'error', 'error_count', 'fallback_count', 'inf', 'input_text', 'llm', 'llm_count', 'max_response_time_ms', 'min_response_time_ms', 'processing_method', 'processing_time_ms', 'response_content', 'response_type', 'rule_engine', 'rule_engine_count', 'timestamp', 'total_actions', 'total_blocked', 'total_chats', 'total_requests']

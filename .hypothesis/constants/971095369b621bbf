@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\adb\__init__.py
+# hypothesis_version: 6.148.7
+
+['ADBConnection', 'ConnectionType', 'DeviceInfo', 'back', 'clear_text', 'double_tap', 'get_current_app', 'get_screenshot', 'home', 'launch_app', 'list_devices', 'long_press', 'quick_connect', 'restore_keyboard', 'swipe', 'tap', 'type_text']

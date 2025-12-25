@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\voice\senior_optimized_asr.py
+# hypothesis_version: 6.148.7
+
+[-20.0, 0.0, 0.3, 0.5, 0.7, 0.8, 0.9, 1.0, 1200, 'anxious', 'confidence', 'confused', 'emotion', 'error', 'fair', 'max_sentence_silence', 'neutral', 'noise_threshold', 'patience_mode', 'poor', 'quality', 'senior_max_silence', 'snr', 'speech_rate_min', 'suggestions', 'text', 'unknown', 'volume', '不会', '不懂', '不明白', '不知道', '呃', '啊', '嗯', '就是', '怎么说', '请到安静的地方', '请确保在安静的环境中说话', '请说得慢一些', '请说得慢一些，确保每个字都清晰', '请重新说一遍', '请重新说一遍，说得更清楚一些', '请靠近麦克风', '请靠近麦克风说话', '这个', '那个', '音频质量太差，无法识别', '，。！？']

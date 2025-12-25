@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\actions\handler_ios.py
+# hypothesis_version: 6.148.7
+
+[0.5, 1.0, 3.0, 1000, '1 seconds', 'Back', 'Call_API', 'Double Tap', 'Home', 'Interact', 'Launch', 'Long Press', 'Note', 'Swipe', 'Take_over', 'Tap', 'Type', 'Type_Name', 'Wait', 'Y', '_metadata', 'action', 'app', 'do', 'duration', 'element', 'end', 'finish', 'message', 'seconds', 'start', 'text']

@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\model\__init__.py
+# hypothesis_version: 6.148.7
+
+['ModelClient', 'ModelConfig']

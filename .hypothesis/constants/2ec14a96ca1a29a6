@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\ios.py
+# hypothesis_version: 6.148.7
+
+[10.0, '\nTroubleshooting:', '   Solution:', '-', '--api-key', '--base-url', '--device-id', '--lang', '--list-apps', '--list-devices', '--max-steps', '--model', '--pair', '--quiet', '--wda-status', '--wda-url', '-d', '-ln', '-q', '...', '100', '=', '?', 'Connection error', 'Connection refused', 'EMPTY', 'Enter your task: ', 'Goodbye!', 'Model API KEY', 'Model API base URL', 'Model name', 'N/A', 'PHONE_AGENT_BASE_URL', 'PHONE_AGENT_LANG', 'PHONE_AGENT_MODEL', 'PHONE_AGENT_WDA_URL', 'Supported iOS apps:', 'Unknown', 'Unnamed', '__main__', 'autoglm-phone-9b', 'cn', 'currentApp', 'en', 'exit', 'iOS device UDID', 'idevice_id', 'q', 'quit', 'sessionId', 'store_true', 'task', 'timed out', 'timeout', 'value', '✅ OK', '❌ FAILED']

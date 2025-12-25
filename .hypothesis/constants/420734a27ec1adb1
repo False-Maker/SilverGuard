@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent\optimized\rule_engine.py
+# hypothesis_version: 6.148.7
+
+[1.0, 1000, 'block', 'financial_fraud', 'insurance_fraud', 'prize_fraud', 'rule_engine', '中奖', '中奖诈骗检测', '交费', '公检法冒充诈骗检测', '冻结', '医保', '医保社保诈骗检测', '卡号', '发', '告诉', '安全账户', '异常', '快点', '急用', '手续费', '打钱', '是', '检察院', '汇款', '法院', '社保', '税费', '立即', '给', '要', '要求', '警察', '说', '读', '赶紧', '转账', '转钱', '过期', '金融诈骗检测', '银行卡号', '需要', '马上', '验证', '验证码', '验证码诈骗检测']

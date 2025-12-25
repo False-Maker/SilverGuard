@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\dialog\manager.py
+# hypothesis_version: 6.148.7
+
+['confusion', 'content', 'detailed', 'error', 'patient', 'round', 'simple', 'type', 'user_input', '不会', '不懂', '不明白', '什么', '发送', '哪里', '好的', '好的，我来帮您', '好的，我来详细为您说明', '如果您需要帮助，请告诉我。', '怎么', '您提到的具体是什么呢？请详细说明一下。', '打开', '搜索', '请详细说明一下您的需求？', '购买', '这个', '那个']

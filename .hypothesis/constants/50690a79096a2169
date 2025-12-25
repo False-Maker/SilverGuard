@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\safety\hook.py
+# hypothesis_version: 6.148.7
+
+[0.1, 10.0, 'Y', 'action', 'cancel', 'confirm', 'confirmed', 'deletion', 'event_type', 'intercepted', 'is_available', 'listen_packet', 'no', 'ok', 'payment', 'rejected', 'risk_type', 'stop', 'transcribe', 'transfer', 'yes', '不同意', '不要', '停止', '取消', '同意', '好的', '是的', '检测到删除操作，请确认是否继续？', '检测到支付操作，请确认是否继续？', '检测到转账操作，请确认是否继续？', '检测到高风险操作，请确认是否继续？', '确认', '继续', '语音确认功能已启用', '语音确认功能未启用，将使用传统确认方式', '语音确认超时，未收到有效回答']

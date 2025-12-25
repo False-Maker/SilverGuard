@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\config\silver_prompts_zh.py
+# hypothesis_version: 6.148.7
+
+['%Y年%m月%d日', 'clarification', 'deletion', 'detection', 'normalization', 'payment', 'transfer', '今天的日期是: ']

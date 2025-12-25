@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent\adapter.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.1, 0.9, 5.0, 200, 'INTENT_MODEL_API_KEY', 'INTENT_MODEL_NAME', 'SILVER_AGENT_API_KEY', 'error', 'glm-4-flash', 'text']

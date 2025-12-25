@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\voice\models.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.3, 0.5, 0.8, 300, 1200, 'alibaba_cloud', 'auto', 'baidu', 'base', 'cantonese', 'cloud_first', 'cloud_only', 'cpu', 'english', 'faster_whisper', 'funasr', 'henanese', 'hokkien', 'hunanese', 'int8', 'jiangxi', 'local_first', 'mandarin', 'northeastern', 'paraformer-cantonese', 'paraformer-en', 'paraformer-zh', 'shandongese', 'shanghainese', 'sichuanese', 'taiwanese', 'tianjinese', 'tingwu', 'v1.0.4', 'xunfei', 'zh']

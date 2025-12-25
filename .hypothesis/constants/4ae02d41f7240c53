@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\voice\error_handler.py
+# hypothesis_version: 6.148.7
+
+[2.0, 'asr_service', 'auth', 'authentication', 'connection', 'context', 'empty', 'invalid_input', 'max_retries', 'network', 'retry_backoff', 'timeout', 'unknown', '抱歉，没有识别到语音内容，请重新说话。', '抱歉，认证失败，请检查配置信息。', '抱歉，识别超时，请重新说话。', '抱歉，语音识别遇到问题，请稍后再试。', '空', '网络', '网络连接不稳定，已切换到离线模式', '认证', '语音识别暂时不可用，请使用文字输入', '超时', '连接', '降级到离线模式']

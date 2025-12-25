@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\voice\voice_interface_impl.py
+# hypothesis_version: 6.148.7
+
+[0.0, 'auto', 'rb', 'senior_max_silence', '健康检查失败：没有可用的 ASR 引擎', '抱歉，文件识别遇到问题', '抱歉，语音识别遇到问题，请重试']

@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\agent.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.1, 0.9, 5.0, 30.0, 200, '-', '=', 'INTENT_MODEL_API_KEY', 'INTENT_MODEL_NAME', '_metadata', 'action', 'app', 'block', 'cancel', 'chat', 'content', 'do', 'done', 'finish', 'glm-4-flash', 'message', 'not found', 'permission', 'phone_automation', 'retry_manager', 'stop', 'task', 'timeout', 'tts_engine', 'type', '⚠️ 智能重试模块未找到，使用传统模式', '✅ 智能重试机制已启用', '不要了', '任务完成', '停止', '取消', '应用', '找不到', '操作失败', '操作已取消，请放心。', '操作已被用户中断', '权限', '算了', '超时', '达到最大步数限制', '这个操作有风险，我不能帮您执行', '🎉 ', '🎤 正在监听语音输入，请说话...']

@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\voice\dialect_detector.py
+# hypothesis_version: 6.148.7
+
+['VoiceConfig', 'auto', '方言检测：返回 auto（使用默认策略）']

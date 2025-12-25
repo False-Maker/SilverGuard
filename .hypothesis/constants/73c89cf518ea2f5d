@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\adb\connection.py
+# hypothesis_version: 6.148.7
+
+[5555, '-l', '-s', '/', ':', 'ADB server restarted', 'Disconnected', 'adb', 'addr', 'already connected', 'connect', 'connected', 'device', 'devices', 'disconnect', 'emulator', 'inet ', 'ip', 'ip addr show wlan0', 'kill-server', 'model:', 'remote', 'restarting', 'route', 'shell', 'show', 'src', 'start-server', 'tcpip', 'usb', 'utf-8', 'wifi', 'wlan0']

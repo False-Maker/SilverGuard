@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\actions\handler.py
+# hypothesis_version: 6.148.7
+
+[1.0, 1000, '-s', '-t', '1 seconds', '2054', '66', 'Back', 'Call_API', 'Double Tap', 'ENTER', 'Home', 'Interact', 'KEYCODE_', 'KEYCODE_ENTER', 'Launch', 'Long Press', 'Note', 'Swipe', 'Take_over', 'Tap', 'Type', 'Type_Name', 'Wait', 'Y', '\\n', '\\r', '\\t', '_metadata', 'action', 'adb', 'app', 'do', 'do(action="Type"', 'duration', 'element', 'end', 'eval', 'finish', 'finish(message=', 'hdc', 'input', 'keyEvent', 'keyevent', 'message', 'seconds', 'shell', 'start', 'text', 'text=', 'uiInput', 'uitest']

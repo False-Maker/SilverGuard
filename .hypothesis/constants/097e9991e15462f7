@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\safety\detector.py
+# hypothesis_version: 6.148.7
+
+['del', 'delete', 'deletion', 'pay', 'payment', 'purchase', 'remove', 'send money', 'transfer', '付款', '充值', '删除', '支付', '购买', '转出', '转账']

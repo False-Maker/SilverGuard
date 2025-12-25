@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\adb\screenshot.py
+# hypothesis_version: 6.148.7
+
+[1080, 2400, '-p', '-s', '/sdcard/tmp.png', 'Failed', 'PNG', 'RGB', 'Status: -1', 'adb', 'black', 'pull', 'screencap', 'shell', 'utf-8']

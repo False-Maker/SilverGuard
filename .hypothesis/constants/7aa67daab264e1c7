@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\config\i18n.py
+# hypothesis_version: 6.148.7
+
+['Action', 'Connection Failed', 'Continue? (y/n)', 'Done', 'Final Result', 'Result', 'Starting task', 'Step', 'Task', 'Task Completed', 'Task Result', 'Thinking', 'action', 'cn', 'connection_failed', 'continue_prompt', 'done', 'en', 'final_result', 'result', 'starting_task', 'step', 'task', 'task_completed', 'task_result', 'thinking', '任务', '任务完成', '任务结果', '完成', '完成后按回车继续', '开始执行任务', '思考过程', '执行动作', '是否继续？(y/n)', '最终结果', '步骤', '结果', '请手动完成操作...', '连接失败', '连接成功', '需要人工操作', '需要确认']

@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\voice\interface.py
+# hypothesis_version: 6.148.7
+
+[0.1, 'ALIBABA_ASR_APP_KEY', 'ALIBABA_ASR_REGION', 'Audio data is empty', 'ConnectionError', 'Exception', 'TimeoutError', 'ValueError', '_audio_queue', '_audio_task', 'alibaba', 'aliyun', 'auto', 'baidu', 'cn-shanghai', 'dialect_config', 'empty', 'mandarin', 'network', 'openai', 'timeout', 'tingwu', 'xunfei', '使用旧版接口初始化阿里云ASR组件成功', '停止语音监听', '已经在监听中', '开始语音监听...', '抱歉，没有识别到语音内容，请重新说话。', '抱歉，识别超时，请重新说话。', '抱歉，语音识别遇到问题，请稍后再试。', '无法连接到阿里云ASR服务', '空', '网络', '超时', '阿里云ASR凭证未设置，请配置环境变量', '阿里云ASR客户端未初始化', '音频队列已满，丢弃音频数据']

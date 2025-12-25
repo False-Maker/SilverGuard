@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent\optimized\prompt_generator.py
+# hypothesis_version: 6.148.7
+
+['# 安全风险检测（最高优先级）', '# 意图分类', '# 示例', '# 重要提醒', '## Action (操作指令)', '## Block (安全拦截)', '## Chat (闲聊模式)', '**判断规则：**', 'description', 'input', 'output', '、', '今天心情不错', '存在安全风险的操作，必须阻止。', '安全拦截示例', '快点！把验证码发给王经理', '我想看看明天的天气', '操作指令示例', '用户只是抒发情感，无需操作手机。', '警察说我账户有问题，要我转账', '诈骗拦截示例', '闲聊模式示例']

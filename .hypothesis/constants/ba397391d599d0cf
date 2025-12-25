@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\config\prompts_en.py
+# hypothesis_version: 6.148.7
+
+['%Y-%m-%d, %A', 'The current date: ']

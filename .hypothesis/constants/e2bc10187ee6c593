@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent\optimized\logging_system.py
+# hypothesis_version: 6.148.7
+
+[100, 'confidence', 'current_app', 'duration_ms', 'error_message', 'error_type', 'event_type', 'input_text', 'intent_adapter', 'operation', 'pattern_matched', 'processing_method', 'processing_time_ms', 'response_content', 'response_type', 'security_detection', 'timestamp']

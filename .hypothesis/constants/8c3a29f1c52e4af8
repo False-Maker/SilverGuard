@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\safety\hook.py
+# hypothesis_version: 6.148.7
+
+['Y', 'action', 'confirmed', 'deletion', 'event_type', 'intercepted', 'payment', 'rejected', 'risk_type', 'transfer', '检测到删除操作，请确认是否继续？', '检测到支付操作，请确认是否继续？', '检测到转账操作，请确认是否继续？', '检测到高风险操作，请确认是否继续？']

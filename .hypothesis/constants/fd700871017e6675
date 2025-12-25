@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent_adapter.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.3, 0.9, 2.0, 200, 1000, 'Empty input text', 'INTENT_MODEL', 'INTENT_MODEL_API_KEY', 'INTENT_MODEL_NAME', 'SILVER_AGENT_API_KEY', '```', '```json', 'action', 'block', 'chat', 'content', 'error', 'glm-4-flash', 'json_object', 'optimized', 'result', 'thought', 'traditional', 'type', '无历史记录']

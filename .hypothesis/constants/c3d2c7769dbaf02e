@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\silver_agent\intent\optimized\models.py
+# hypothesis_version: 6.148.7
+
+[0.0, 1.0, 'action', 'block', 'chat', 'fallback', 'llm', 'llm_fallback', 'rule_engine', 'smart_fallback']

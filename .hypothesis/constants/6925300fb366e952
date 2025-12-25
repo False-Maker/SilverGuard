@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\silver_agent\voice\tingwu_asr.py
+# hypothesis_version: 6.148.7
+
+[200, 16000, '%Y-%m-%dT%H:%M:%SZ', ',', '/', '2023-09-30', ':', 'ACS3-HMAC-SHA256', 'AppKey', 'AudioData', 'Authorization', 'COMPLETED', 'Content-Type', 'ERROR', 'ErrorMessage', 'ErrorMsg', 'FAILED', 'FINISHED', 'Format', 'GET', 'Input', 'Message', 'Output', 'PUT', 'Result', 'ResultText', 'SUCCESS', 'SampleRate', 'Sentences', 'SourceLanguage', 'Status', 'T', 'TaskId', 'TaskStatus', 'Text', 'Transcription', 'Unknown error', 'X-Acs-Date', 'X-Acs-Version', 'access_key_id', 'access_key_secret', 'app_key', 'application/json', 'cn', 'cn-beijing', 'cn-hangzhou', 'cn-shanghai', 'en', 'en-US', 'endpoint', 'format', 'host;x-acs-date', 'http', 'language', 'pcm', 'sample_rate', 'timeout', 'utf-8', 'yue', 'yue-CN', 'zh', 'zh-CN']

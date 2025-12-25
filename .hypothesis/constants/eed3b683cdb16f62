@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\voice\__init__.py
+# hypothesis_version: 6.148.7
+
+['ASREngine', 'ASRProvider', 'ASRRouter', 'ASRStrategy', 'ASRStrategySelector', 'ConfidenceMonitor', 'FunASRConfig', 'RecognitionResult', 'TTSInterface', 'VADConfig', 'VoiceConfig', 'VoiceInterface', 'VoiceRecorder', 'WhisperConfig', 'get_asr_engine', 'get_tts_engine']

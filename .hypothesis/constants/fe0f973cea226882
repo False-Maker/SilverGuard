@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\device_factory.py
+# hypothesis_version: 6.148.7
+
+[3000, 'adb', 'hdc', 'ios']

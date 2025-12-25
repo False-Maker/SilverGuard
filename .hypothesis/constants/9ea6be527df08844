@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\adb\input.py
+# hypothesis_version: 6.148.7
+
+['--es', '-a', '-s', 'ADB_CLEAR_TEXT', 'ADB_INPUT_B64', 'adb', 'am', 'broadcast', 'default_input_method', 'get', 'ime', 'msg', 'secure', 'set', 'settings', 'shell', 'utf-8']

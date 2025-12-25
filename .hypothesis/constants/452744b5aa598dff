@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\xctest\input.py
+# hypothesis_version: 6.148.7
+
+[0.5, 100, 200, 201, '\x08', '/', 'ELEMENT', 'content', 'contentType', 'element/active', 'frequency', 'plaintext', 'value', 'wda/keyboard/shown', 'wda/keys']

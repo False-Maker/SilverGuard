@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\config\i18n.py
+# hypothesis_version: 6.148.7
+
+['Action', 'Connection Failed', 'Continue? (y/n)', 'Done', 'Final Result', 'Performance Metrics', 'Result', 'Starting task', 'Step', 'Task', 'Task Completed', 'Task Result', 'Thinking', 'Time to Thinking End', 'Total Inference Time', 'action', 'cn', 'connection_failed', 'continue_prompt', 'done', 'en', 'final_result', 'performance_metrics', 'result', 'starting_task', 'step', 'task', 'task_completed', 'task_result', 'thinking', 'time_to_first_token', 'time_to_thinking_end', 'total_inference_time', '任务', '任务完成', '任务结果', '完成', '完成后按回车继续', '开始执行任务', '思考完成延迟', '思考过程', '性能指标', '总推理时间', '执行动作', '是否继续？(y/n)', '最终结果', '步骤', '结果', '请手动完成操作...', '连接失败', '连接成功', '需要人工操作', '需要确认', '首 Token 延迟 (TTFT)']

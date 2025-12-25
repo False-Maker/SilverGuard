@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\phone_agent\config\__init__.py
+# hypothesis_version: 6.148.7
+
+['APP_PACKAGES', 'SYSTEM_PROMPT', 'SYSTEM_PROMPT_EN', 'SYSTEM_PROMPT_ZH', 'cn', 'en', 'get_message', 'get_messages', 'get_system_prompt']

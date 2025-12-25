@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\xctest\device.py
+# hypothesis_version: 6.148.7
+
+[0.1, 0.3, 1.0, 2.0, 3.0, 100, 200, 201, 375, 400, 640, 812, 1000, 1000000, '/', 'System Home', 'actions', 'bundleId', 'button', 'duration', 'finger1', 'fromX', 'fromY', 'height', 'id', 'name', 'parameters', 'pause', 'pointer', 'pointerDown', 'pointerMove', 'pointerType', 'pointerUp', 'toX', 'toY', 'touch', 'type', 'value', 'wda/apps/launch', 'width', 'window/size', 'x', 'y']

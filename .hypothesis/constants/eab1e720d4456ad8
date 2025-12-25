@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\phone_agent\config\__init__.py
+# hypothesis_version: 6.148.7
+
+['APP_PACKAGES', 'APP_PACKAGES_IOS', 'ActionTimingConfig', 'DeviceTimingConfig', 'SYSTEM_PROMPT', 'SYSTEM_PROMPT_EN', 'SYSTEM_PROMPT_ZH', 'TIMING_CONFIG', 'TimingConfig', 'cn', 'en', 'get_message', 'get_messages', 'get_system_prompt', 'get_timing_config', 'update_timing_config']

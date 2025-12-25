@@ -1,0 +1,38 @@
+# SilverGuard Project Dependencies
+# Merged from Official Open-AutoGLM and Silver Agent requirements
+
+# Core dependencies (from Official Open-AutoGLM)
+Pillow>=12.0.0
+openai>=2.9.0
+
+# For iOS Support (from Official Open-AutoGLM)
+requests>=2.31.0
+
+# Voice processing (from Silver Agent)
+pyttsx3>=2.90
+sounddevice>=0.5.3
+numpy>=1.21.0
+
+# Async and networking (from Silver Agent)
+aiohttp>=3.8.0
+tenacity>=8.0.0
+
+# Testing dependencies
+hypothesis>=6.0.0
+pytest>=7.0.0
+
+# Fix for webrtcvad pkg_resources warning
+setuptools<81.0.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Optional: Model deployment (uncomment if needed)
+# sglang>=0.5.6.post1
+# vllm>=0.12.0
+# transformers>=5.0.0rc0
+
+# Optional: for development
+# pre-commit>=4.5.0
+# black>=23.0.0
+# mypy>=1.0.0

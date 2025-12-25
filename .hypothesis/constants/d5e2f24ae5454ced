@@ -1,0 +1,4 @@
+# file: D:\open-autoglm\Silver-Agent\SilverGuard\main.py
+# hypothesis_version: 6.148.7
+
+['\n\n已中断。再见！', '--apikey', '--base-url', '--device-id', '--lang', '--max-steps', '--model', '--quiet', '--voice', '-d', '-q', '100', '=', '?', 'ADB device ID', 'Model API base URL', 'Model name', 'SILVER_AGENT_API_KEY', 'SILVER_AGENT_LANG', 'SILVER_AGENT_MODEL', '__main__', 'autoglm-phone', 'cn', 'en', 'exit', 'q', 'quit', 'store_true', 'task', '再见！', '正在监听语音输入...', '请输入您的任务: ', '退出']
