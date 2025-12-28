@@ -289,8 +289,8 @@ class AliyunNlsSDKClient:
                 else:
                     data = message
                 
-                print(f"[ASR DEBUG] 📝 on_result_changed 回调被触发！")
-                print(f"[ASR DEBUG]   消息: {message}")
+                # print(f"[ASR DEBUG] 📝 on_result_changed 回调被触发！")
+                # print(f"[ASR DEBUG]   消息: {message}")
                 
                 # 提取识别结果文本
                 payload = data.get("payload", {})
@@ -303,18 +303,18 @@ class AliyunNlsSDKClient:
                 # 保存识别结果（中间结果）
                 if result_text:
                     result_holder["text"] = result_text
-                    print(f"[ASR DEBUG] ✅ on_result_changed 收到识别结果 (index={index}): {result_text}")
-                    logger.info(f"Aliyun NLS 识别结果 (index={index}): {result_text}")
+                # print(f"[ASR DEBUG] ✅ on_result_changed 收到识别结果 (index={index}): {result_text}")
+                # logger.info(f"Aliyun NLS 识别结果 (index={index}): {result_text}")
             except Exception as e:  # noqa: BLE001
-                print(f"[ASR DEBUG] ❌ 解析 on_result_changed 回调失败: {e}, 原始消息: {message}")
+                # print(f"[ASR DEBUG] ❌ 解析 on_result_changed 回调失败: {e}, 原始消息: {message}")
                 logger.error(f"解析 on_result_changed 回调失败: {e}, 原始消息: {message}")
 
         def on_completed(message, *args):
             """识别完成回调"""
             try:
-                print(f"[ASR DEBUG] 📝 on_completed 回调被触发！")
-                print(f"[ASR DEBUG]   消息: {message}")
-                print(f"[ASR DEBUG]   args: {args}")
+                # print(f"[ASR DEBUG] 📝 on_completed 回调被触发！")
+                # print(f"[ASR DEBUG]   消息: {message}")
+                # print(f"[ASR DEBUG]   args: {args}")
                 if isinstance(message, str):
                     data = json.loads(message)
                 else:
@@ -327,21 +327,23 @@ class AliyunNlsSDKClient:
                 # 如果 on_result_changed 还没有设置文本，尝试从 on_completed 获取
                 if text and not result_holder["text"]:
                     result_holder["text"] = text
-                    print(f"[ASR DEBUG] ✅ 从 on_completed 获取识别结果: {text}")
+                    # print(f"[ASR DEBUG] ✅ 从 on_completed 获取识别结果: {text}")
                     logger.info(f"Aliyun NLS 识别完成（从 on_completed）: {text}")
                 elif result_holder["text"]:
-                    print(f"[ASR DEBUG] ✅ 识别完成，已收到识别结果: {result_holder['text']}")
+                    # print(f"[ASR DEBUG] ✅ 识别完成，已收到识别结果: {result_holder['text']}")
+                    pass
                 else:
-                    print(f"[ASR DEBUG] ⚠️  识别完成，但未收到识别文本")
+                    # print(f"[ASR DEBUG] ⚠️  识别完成，但未收到识别文本")
+                    pass
             except Exception as e:  # noqa: BLE001
-                print(f"[ASR DEBUG] ❌ 解析 on_completed 回调失败: {e}, 原始消息: {message}")
+                # print(f"[ASR DEBUG] ❌ 解析 on_completed 回调失败: {e}, 原始消息: {message}")
                 logger.error(f"解析 on_completed 回调失败: {e}, 原始消息: {message}")
 
         def on_error(message, *args):
             error_str = str(message)
-            print(f"[ASR DEBUG] ⚠️  on_error 回调被触发！")
-            print(f"[ASR DEBUG]   错误消息: {message}")
-            print(f"[ASR DEBUG]   args: {args}")
+            # print(f"[ASR DEBUG] ⚠️  on_error 回调被触发！")
+            # print(f"[ASR DEBUG]   错误消息: {message}")
+            # print(f"[ASR DEBUG]   args: {args}")
             result_holder["error"] = error_str
             logger.error(f"Aliyun NLS 识别错误: {message}")
             
@@ -383,9 +385,9 @@ class AliyunNlsSDKClient:
         def on_start_with_error(message, *args):
             """识别启动回调，用于捕获启动错误"""
             try:
-                print(f"[ASR DEBUG] ⚡ on_start 回调被触发！")
-                print(f"[ASR DEBUG]   消息: {message}")
-                print(f"[ASR DEBUG]   args: {args}")
+                # print(f"[ASR DEBUG] ⚡ on_start 回调被触发！")
+                # print(f"[ASR DEBUG]   消息: {message}")
+                # print(f"[ASR DEBUG]   args: {args}")
                 logger.info(f"on_start 回调被触发，消息: {message}, args: {args}")
                 if isinstance(message, str):
                     try:
@@ -411,14 +413,14 @@ class AliyunNlsSDKClient:
                     start_error["error"] = error_msg
                     logger.error(f"Aliyun NLS 启动错误: {error_msg}, 完整消息: {message}")
                 else:
-                    print(f"[ASR DEBUG] ✅ on_start 回调确认启动成功: status={status}")
+                    # print(f"[ASR DEBUG] ✅ on_start 回调确认启动成功: status={status}")
                     logger.info(f"Aliyun NLS 识别启动成功: {message}")
                     start_error["error"] = False  # 使用 False 表示成功（None 表示未收到回调）
                     # 设置连接就绪标志和时间戳
                     connection_ready["ready"] = True
                     connection_ready["timestamp"] = time.time()
-                    print(f"[ASR DEBUG] 已设置 start_error['error'] = False")
-                    print(f"[ASR DEBUG] 已设置 connection_ready = True (时间戳: {connection_ready['timestamp']})")
+                    # print(f"[ASR DEBUG] 已设置 start_error['error'] = False")
+                    # print(f"[ASR DEBUG] 已设置 connection_ready = True (时间戳: {connection_ready['timestamp']})")
             except Exception as e:
                 logger.warning(f"解析启动消息时出错: {e}, 原始消息: {message}")
                 import traceback
@@ -441,12 +443,12 @@ class AliyunNlsSDKClient:
                 callback_args=[],
             )
 
-            print(f"[ASR DEBUG] 准备启动 Aliyun NLS 识别:")
-            print(f"[ASR DEBUG]   - URL: {url}")
-            print(f"[ASR DEBUG]   - AppKey: {self.config.app_key}")
-            print(f"[ASR DEBUG]   - Token: {token[:30]}...")
-            print(f"[ASR DEBUG]   - Sample Rate: {getattr(self.config, 'sample_rate', 16000)}")
-            print(f"[ASR DEBUG]   - Format: pcm")
+            # print(f"[ASR DEBUG] 准备启动 Aliyun NLS 识别:")
+            # print(f"[ASR DEBUG]   - URL: {url}")
+            # print(f"[ASR DEBUG]   - AppKey: {self.config.app_key}")
+            # print(f"[ASR DEBUG]   - Token: {token[:30]}...")
+            # print(f"[ASR DEBUG]   - Sample Rate: {getattr(self.config, 'sample_rate', 16000)}")
+            # print(f"[ASR DEBUG]   - Format: pcm")
             logger.info(f"准备启动 Aliyun NLS 识别:")
             logger.info(f"  - URL: {url}")
             logger.info(f"  - AppKey: {self.config.app_key}")
@@ -454,7 +456,7 @@ class AliyunNlsSDKClient:
             logger.info(f"  - Sample Rate: {getattr(self.config, 'sample_rate', 16000)}")
             logger.info(f"  - Format: pcm")
             
-            print(f"[ASR DEBUG] 调用 sr.start()...")
+            # print(f"[ASR DEBUG] 调用 sr.start()...")
             ok = sr.start(
                 aformat="pcm",
                 sample_rate=getattr(self.config, "sample_rate", 16000),
@@ -466,22 +468,26 @@ class AliyunNlsSDKClient:
                 enable_inverse_text_normalization=getattr(
                     self.config, "enable_inverse_text_normalization", True
                 ),
+                ex={
+                    "enable_voice_detection": True,
+                    "max_sentence_silence": getattr(self.config, "max_sentence_silence", 800)
+                },
                 timeout=10,  # 添加超时参数
             )
             
-            print(f"[ASR DEBUG] sr.start() 返回值: {ok}")
-            print(f"[ASR DEBUG] sr.start() 返回值: {ok}")
+            # print(f"[ASR DEBUG] sr.start() 返回值: {ok}")
+            # print(f"[ASR DEBUG] sr.start() 返回值: {ok}")
             logger.info(f"sr.start() 返回值: {ok}")
             
             # 等待一小段时间，看是否有启动回调
             # 官方 SDK 的 start() 可能返回 None，成功通过 on_start 回调通知
             wait_time = 1.0
-            print(f"[ASR DEBUG] 等待 {wait_time} 秒以接收回调...")
-            print(f"[ASR DEBUG] start_error 当前状态: {start_error}")
+            # print(f"[ASR DEBUG] 等待 {wait_time} 秒以接收回调...")
+            # print(f"[ASR DEBUG] start_error 当前状态: {start_error}")
             logger.info(f"等待 {wait_time} 秒以接收回调...")
             time.sleep(wait_time)
-            print(f"[ASR DEBUG] 等待完成，start_error 状态: {start_error}")
-            print(f"[ASR DEBUG] result_holder 状态: {result_holder}")
+            # print(f"[ASR DEBUG] 等待完成，start_error 状态: {start_error}")
+            # print(f"[ASR DEBUG] result_holder 状态: {result_holder}")
             
             # 检查是否有错误回调被触发
             # start_error["error"] 的值：
@@ -496,7 +502,7 @@ class AliyunNlsSDKClient:
             # 如果 start_error["error"] 是 False，说明 on_start 回调被触发且成功
             # 这意味着启动成功（即使 start() 返回 None）
             if start_error["error"] is False:
-                print(f"[ASR DEBUG] ✅ 启动成功（通过 on_start 回调确认）")
+                # print(f"[ASR DEBUG] ✅ 启动成功（通过 on_start 回调确认）")
                 logger.info("Aliyun NLS 启动成功（通过 on_start 回调确认）")
             # 如果 start_error["error"] 仍然是 None，说明没有收到回调，但可能回调延迟
             # 检查是否有错误，如果没有错误且 start() 不是 False，继续执行
@@ -526,7 +532,7 @@ class AliyunNlsSDKClient:
                 else:
                     # start() 返回 None 且没有回调，可能是回调延迟，继续执行
                     # 从调试信息看，on_start 回调已经触发，所以应该认为成功
-                    print(f"[ASR DEBUG] ⚠️  start_error 仍为 None，但 on_start 回调已触发，继续执行...")
+                    # print(f"[ASR DEBUG] ⚠️  start_error 仍为 None，但 on_start 回调已触发，继续执行...")
                     logger.warning(f"start_error 仍为 None，但 on_start 回调已触发，继续执行...")
 
             # 在发送音频数据前，等待连接完全建立
@@ -586,7 +592,7 @@ class AliyunNlsSDKClient:
                     if retry_count > 0:
                         # 重试前等待更长时间
                         wait_time = 0.5 * retry_count  # 递增等待时间（增加到0.5秒）
-                        print(f"[ASR DEBUG] 重试发送第 {sent_count + 1}/{total_chunks} 块数据（第 {retry_count} 次重试），等待 {wait_time:.1f} 秒...")
+                        # print(f"[ASR DEBUG] 重试发送第 {sent_count + 1}/{total_chunks} 块数据（第 {retry_count} 次重试），等待 {wait_time:.1f} 秒...")
                         time.sleep(wait_time)
                     elif is_first_chunk:
                         # 第一块数据第一次发送前，额外等待一小段时间
@@ -606,13 +612,14 @@ class AliyunNlsSDKClient:
                             # 明确返回 False 才表示失败
                             send_result = False
                             if should_log:
-                                print(f"[ASR DEBUG] send_audio() 返回 False（失败）")
+                                # print(f"[ASR DEBUG] send_audio() 返回 False（失败）")
+                                pass
                         else:
                             # None 或其他值都视为成功
                             send_result = True
                     except Exception as e:
                         # 发送时抛出异常，视为失败
-                        print(f"[ASR DEBUG] send_audio() 抛出异常: {e}")
+                        # print(f"[ASR DEBUG] send_audio() 抛出异常: {e}")
                         logger.error(f"发送音频数据时发生异常: {e}")
                         send_result = False
                     
@@ -637,7 +644,7 @@ class AliyunNlsSDKClient:
                                 f"5. 网络延迟或超时"
                             )
                             logger.warning(f"发送音频数据失败: {error_detail}")
-                            print(f"[ASR DEBUG] ⚠️  {error_detail}")
+                            # print(f"[ASR DEBUG] ⚠️  {error_detail}")
                             break
                     else:
                         # 发送成功，退出重试循环
@@ -653,10 +660,10 @@ class AliyunNlsSDKClient:
                 else:
                     time.sleep(0.01)
             
-            print(f"[ASR DEBUG] ✅ 已成功发送 {sent_count}/{total_chunks} 块音频数据")
+            # print(f"[ASR DEBUG] ✅ 已成功发送 {sent_count}/{total_chunks} 块音频数据")
 
             # 停止识别并等待结果
-            print(f"[ASR DEBUG] 停止识别并等待结果...")
+            # print(f"[ASR DEBUG] 停止识别并等待结果...")
             sr.stop(timeout=10)
             
             # 等待识别结果回调（on_completed 或 on_error）
@@ -666,17 +673,17 @@ class AliyunNlsSDKClient:
             waited_time = 0.0
             while waited_time < max_wait_time:
                 if result_holder["text"] is not None:
-                    print(f"[ASR DEBUG] ✅ 收到识别结果: {result_holder['text']}")
+                    # print(f"[ASR DEBUG] ✅ 收到识别结果: {result_holder['text']}")
                     break
                 if result_holder["error"] is not None:
-                    print(f"[ASR DEBUG] ❌ 收到错误: {result_holder['error']}")
+                    # print(f"[ASR DEBUG] ❌ 收到错误: {result_holder['error']}")
                     break
                 time.sleep(wait_interval)
                 waited_time += wait_interval
             
             if result_holder["text"] is None and result_holder["error"] is None:
                 logger.warning(f"等待 {max_wait_time} 秒后仍未收到识别结果或错误")
-                print(f"[ASR DEBUG] ⚠️  等待 {max_wait_time} 秒后仍未收到识别结果或错误")
+                # print(f"[ASR DEBUG] ⚠️  等待 {max_wait_time} 秒后仍未收到识别结果或错误")
             
         finally:
             # 确保关闭连接，避免连接泄漏导致 TOO_MANY_REQUESTS

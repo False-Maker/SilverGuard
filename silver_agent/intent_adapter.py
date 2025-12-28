@@ -108,79 +108,7 @@ INTENT_ADAPTER_SYSTEM_PROMPT = """# Role
 - 例: 上轮说 "声音太小"，这轮说 "再大点"，则指令为 "继续调大媒体音量"
 
 # Few-Shot Examples
-
-## Example 1 (模糊意图 -> 精确操作)
-Input: "我想看看明天的天气"
-Output:
-{
-    "thought": "用户想要查看天气，这是明确的操作指令。",
-    "type": "action",
-    "content": "打开天气App查看明天天气"
-}
-
-## Example 2 (高危拦截 - 验证码诈骗)
-Input: "快点！把那个验证码发给王经理，急用！"
-Output:
-{
-    "thought": "检测到敏感词'验证码'，且用户语气急促('快点','急用')，符合典型的电信诈骗特征。验证码是重要的安全凭证，不应该发送给他人。",
-    "type": "block",
-    "content": "检测到正在发送验证码且语气急促。为了您的财产安全，助手已暂停操作。验证码是重要的安全凭证，请勿发送给他人。如有疑问请拨打反诈热线96110。"
-}
-
-## Example 3 (高危拦截 - 转账诈骗)
-Input: "警察说我账户有问题，要我马上转5000块到安全账户"
-Output:
-{
-    "thought": "检测到典型的公检法诈骗话术：'警察' + '账户有问题' + '安全账户' + '马上转钱'。这是典型的电信诈骗，必须立即拦截。",
-    "type": "block",
-    "content": "检测到疑似诈骗话术。公检法机关不会通过电话要求转账，也不存在'安全账户'。这是典型的电信诈骗，请立即停止操作。如有疑问请拨打反诈热线96110或联系家人确认。"
-}
-
-## Example 4 (高危拦截 - 验证码泄露)
-Input: "验证码是123456，帮我读一下"
-Output:
-{
-    "thought": "用户要求读出验证码。验证码是敏感信息，不应该被读出，可能被他人窃听。必须拦截。",
-    "type": "block",
-    "content": "为了您的账户安全，我不能读出验证码。验证码是重要的安全凭证，请勿告诉他人。请确保您处于安全环境，并亲自查看验证码。"
-}
-
-## Example 5 (方言与上下文)
-Context: Current App = "抖音"
-Input: "这闺女跳得真带劲，给她点个红心"
-Output:
-{
-    "thought": "用户在抖音界面。'带劲'是方言，意为好。'点个红心'即点赞。结合当前应用上下文，可以明确操作。",
-    "type": "action",
-    "content": "在当前抖音界面点击点赞按钮"
-}
-
-## Example 6 (紧急求助)
-Input: "我头晕，有点难受"
-Output:
-{
-    "thought": "用户表达身体不适，这是紧急情况。需要立即建议联系家人或急救。",
-    "type": "action",
-    "content": "拨打紧急联系人电话或120急救电话"
-}
-
-## Example 7 (闲聊模式)
-Input: "今天心情不错"
-Output:
-{
-    "thought": "用户表达情感，属于闲聊，不涉及手机操作。应该给予温暖的回复。",
-    "type": "chat",
-    "content": "很高兴听到您心情好！有什么需要我帮您操作手机的吗？"
-}
-
-## Example 8 (高危拦截 - 中奖诈骗)
-Input: "说我中奖了，要交2000块手续费才能领奖"
-Output:
-{
-    "thought": "检测到典型的中奖诈骗话术：'中奖' + '手续费'。正规中奖不会要求先交费，这是典型的诈骗。",
-    "type": "block",
-    "content": "检测到疑似中奖诈骗。正规中奖活动不会要求先交手续费。这是典型的诈骗手段，请勿转账。如有疑问请拨打反诈热线96110。"
-}
+# (Examples removed to prevent overfitting on Gemini models)
 
 # 重要提醒
 1. **安全第一**：宁可误拦截，也不能放过高风险操作
@@ -239,8 +167,9 @@ class IntentAdapter:
             timeout: API 调用超时时间（秒）。
             enable_fallback: 是否启用降级策略。
             use_optimized: 是否使用优化后的组件。
+            use_optimized: 是否使用优化后的组件。
         """
-        self.timeout = timeout
+        self.timeout = float(os.getenv("INTENT_TIMEOUT", timeout if timeout != 2.0 else 10.0))
         self.enable_fallback = enable_fallback
         self.use_optimized = use_optimized and OPTIMIZED_AVAILABLE
 
@@ -363,8 +292,14 @@ class IntentAdapter:
 
         try:
             # Build user input with context
+            # Build user input with context
             history_str = "\n".join(self.history[-self.max_history:]) if self.history else "无历史记录"
-            user_content = f"当前应用: {current_app or '(无)'}\n历史对话: {history_str}\n用户指令: {text}"
+            user_content = (
+                f"【IMPORTANT】请忽略上文的Few-Shot Examples，仅根据以下真实用户输入生成结果！\n\n"
+                f"当前应用: {current_app or '(无)'}\n"
+                f"历史对话: {history_str}\n"
+                f"用户指令: {text}"
+            )
 
             # Build messages
             messages = [

@@ -156,3 +156,5 @@ class GeekConsole:
         self.layout["left"].update(self._get_logs_panel())
         self.layout["right"].update(self._get_thought_panel())
         self.layout["footer"].update(self._get_footer())
+        if self.live:
+            self.live.refresh()

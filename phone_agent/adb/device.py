@@ -234,11 +234,14 @@ def launch_app(
     if delay is None:
         delay = TIMING_CONFIG.device.default_launch_delay
 
-    if app_name not in APP_PACKAGES:
+    if app_name in APP_PACKAGES:
+        package = APP_PACKAGES[app_name]
+    elif "." in app_name:
+        package = app_name
+    else:
         return False
 
     adb_prefix = _get_adb_prefix(device_id)
-    package = APP_PACKAGES[app_name]
 
     subprocess.run(
         adb_prefix

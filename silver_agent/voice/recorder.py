@@ -186,11 +186,19 @@ class VoiceRecorder:
         current_buffer: list[bytes] = []
         max_silence_seconds = self.max_silence_ms / 1000.0
         
+        from collections import deque
+        # Pre-trigger buffer to capture 4.0s before speech detection (Extreme safeguard)
+        # 16000Hz, 1024 samples/chunk => ~16 chunks per second => ~64 chunks for 4.0s
+        pre_trigger_maxlen = int(4.0 * self.sample_rate / self.chunk_size) + 2
+        pre_trigger_buffer = deque(maxlen=pre_trigger_maxlen)
+        
         while self._is_recording:
             try:
                 # 1. 从音频队列读取数据块（非阻塞）
                 try:
                     audio_chunk = self._audio_queue.get(timeout=0.1)
+                    # Always keep latest chunks in ring buffer
+                    pre_trigger_buffer.append(audio_chunk)
                 except queue.Empty:
                     # 队列为空，检查是否需要 yield 当前缓冲区
                     if current_buffer and self._last_speech_time:
@@ -215,6 +223,8 @@ class VoiceRecorder:
                         # 之前是静默状态，开始新的句子
                         logger.debug("检测到语音开始")
                         current_buffer.clear()
+                        # Prepend the pre-trigger buffer to capture the start of speech
+                        current_buffer.extend(pre_trigger_buffer)
                         self._is_speaking = True
                     
                     # 将音频块添加到缓冲区

@@ -31,10 +31,10 @@ class ASRConfig:
     enable_inverse_text_normalization: bool = True  # 启用逆文本正则化
     enable_voice_detection: bool = True  # 启用语音活动检测
     enable_word_time: bool = False  # 启用词级时间戳
-    max_sentence_silence: int = 800  # 句间停顿时间(ms)
+    max_sentence_silence: int = 1500  # 句间停顿时间(ms) - Increased to 1500ms
     
     # 老年用户优化参数
-    senior_max_silence: int = 1200  # 老年用户最大停顿时间(ms)
+    senior_max_silence: int = 2000  # 老年用户最大停顿时间(ms) - Increased to 2000ms
     senior_noise_threshold: float = -20.0  # 噪音阈值(dB)
     senior_speech_rate_min: float = 0.5  # 最低语速要求
     enable_emotion_detection: bool = True  # 启用情感检测
@@ -48,8 +48,8 @@ class ASRConfig:
     current_dialect: str = "auto"  # 当前使用的方言（用于方言优化）
     
     # VAD (Voice Activity Detection) Tuning - Geek Mode
-    vad_sensitivity: int = 1  # 0-3, 0=least aggressive, 3=most aggressive (default: 1)
-    silence_threshold: int = 500  # Volume threshold for speech detection (default: 500, ~-40dB)
+    vad_sensitivity: int = 2  # Increased sensitivity (Default 1 -> 2)
+    silence_threshold: int = 150  # Aggressively lowered to 150 to catch ALL speech starts
     
     # 离线 ASR 配置 (Sherpa-ncnn / Vosk)
     offline_model_path: str = ""  # 离线模型路径，例如 "./models/sherpa-ncnn-streaming-zipformer-zh-14M"
@@ -118,6 +118,15 @@ class ASRConfig:
                         self.endpoint = "cn-shanghai"
                 else:
                     self.endpoint = env_endpoint
+        
+        # 加载高级 ASR 参数
+        if os.getenv("MAX_SENTENCE_SILENCE"):
+            try:
+                val = int(os.getenv("MAX_SENTENCE_SILENCE"))
+                self.max_sentence_silence = val
+                self.senior_max_silence = val  # 同步更新本地录音超时
+            except ValueError:
+                pass
     
     def get_websocket_url(self) -> str:
         """获取WebSocket连接URL"""

@@ -456,10 +456,12 @@ class AudioPreprocessor:
             quality = "good"
             suggestions = []
             
-            if snr < 10:
-                quality = "poor"
-                suggestions.append("环境噪音较大，请到安静的地方")
-            elif snr < 20:
+            if snr < 5:
+                # quality = "poor"
+                # suggestions.append("环境噪音较大，请到安静的地方")
+                # 暂时降低警告级别，避免误报
+                pass
+            elif snr < 10:
                 quality = "fair"
                 suggestions.append("环境有些噪音，建议到更安静的地方")
             

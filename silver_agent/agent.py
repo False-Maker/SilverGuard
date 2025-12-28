@@ -13,6 +13,7 @@ from phone_agent.actions import ActionHandler
 logger = logging.getLogger(__name__)
 from phone_agent.actions.handler import do, finish, parse_action
 from phone_agent.adb import get_current_app, get_screenshot
+from phone_agent.adb.contact_reader import get_contacts, correct_asr_with_contacts
 from phone_agent.config import get_messages, get_system_prompt
 from phone_agent.model import ModelClient, ModelConfig
 from phone_agent.model.client import MessageBuilder
@@ -303,14 +304,22 @@ class SilverAgent:
                             
                             # 评估音频质量
                             audio_quality = self.audio_preprocessor.assess_audio_quality(processed_audio)
-                            if self.agent_config.verbose and audio_quality.get("quality") != "good":
-                                print(f"⚠️  音频质量: {audio_quality.get('quality', 'unknown')}")
-                                if audio_quality.get("suggestions"):
-                                    for suggestion in audio_quality["suggestions"]:
-                                        print(f"   💡 {suggestion}")
+                            if audio_quality.get("quality") != "good":
+                                if self.agent_config.verbose:
+                                    self._log(f"音频质量: {audio_quality.get('quality', 'unknown')}", "WARNING")
+                                    if audio_quality.get("suggestions"):
+                                        for suggestion in audio_quality["suggestions"]:
+                                            self._log(f"建议: {suggestion}", "WARNING")
+                                            
+                                # If quality is poor/bad, skip ASR to avoid timeout/blocking
+                                if audio_quality.get("quality") in ["poor", "bad"]:
+                                    self._log("⚠️ 音质过差，跳过识别，重新监听...", "WARNING")
+                                    recorder.start()
+                                    self._update_status("LISTENING")
+                                    continue
                         except Exception as e:
                             if self.agent_config.verbose:
-                                print(f"⚠️  音频预处理失败: {e}，使用原始音频")
+                                self._log(f"音频预处理失败: {e}，使用原始音频", "WARNING")
                             processed_audio = audio_packet
                     
                     try:
@@ -339,8 +348,8 @@ class SilverAgent:
                                     error_type = self.asr_error_handler._classify_error_type(e)
                                     delay = self.retry_strategy.calculate_backoff_delay(attempt, error_type)
                                     if self.agent_config.verbose:
-                                        print(f"⚠️  ASR 识别失败（尝试 {attempt + 1}/{max_retries}）: {str(e)[:100]}")
-                                        print(f"   {delay:.1f} 秒后重试...")
+                                        self._log(f"ASR 识别失败（尝试 {attempt + 1}/{max_retries}）: {str(e)[:100]}", "WARNING")
+                                        self._log(f"{delay:.1f} 秒后重试...", "WARNING")
                                     time.sleep(delay)
                                     continue
                                 else:
@@ -356,6 +365,9 @@ class SilverAgent:
                         
                         # 无论 verbose 设置如何，都打印识别结果
                         self._log(f"识别到的语音: {text}", "INFO")
+                        
+                        # Clear stale thought from previous turn
+                        self._update_thought("正在识别语音并分析意图...")
                         
                         # 识别成功，重置降级计数器
                         self.fallback_manager.reset_fallback_count()
@@ -388,12 +400,50 @@ class SilverAgent:
                         # 2. 调用意图分析（Intent Adapter 2.0）
                         self._log(f"正在分析意图: {text}", "INFO")
                         
-                        intent_result = self.intent_adapter.analyze(text, current_app)
-                        intent_type = intent_result.get("type", "action")
-                        refined_content = intent_result.get("content", text)
-                        thought = intent_result.get("thought", "")
+                        # Contact-aware ASR correction (before intent analysis)
+                        try:
+                            contacts = get_contacts(self.agent_config.device_id)
+                            corrected_text = correct_asr_with_contacts(text, contacts)
+                            if corrected_text != text:
+                                self._log(f"ASR 纠错: {text} → {corrected_text}", "INFO")
+                                text = corrected_text
+                        except Exception as e:
+                            pass  # Silently continue if correction fails
                         
-                        self._update_thought(f"Intent Type: {intent_type}\nThought: {thought}\nContent: {refined_content}")
+                        # Hybrid Fast Path Logic
+                        sensitive_keywords = ["转账", "验证码", "密码", "支付", "钱", "银行", "安全", "账号", "付款"]
+                        action_keywords = ["打开", "点击", "搜索", "查", "算", "设置", "给", "帮", "启动", "发"]
+                        
+                        is_sensitive = any(k in text for k in sensitive_keywords)
+                        is_clear_action = any(k in text for k in action_keywords)
+                        
+                        if is_clear_action and not is_sensitive:
+                            # Fast Path: Bypass Intent Analysis for speed -> 0ms latency
+                            self._log(f"⚡ 快速通道: 明确指令且无敏感词，跳过意图分析", "INFO")
+                            intent_type = "action"
+                            refined_content = text
+                            thought = "Fast path execution (clear action, safe)"
+                        else:
+                            # Safety Path: Full Intent Analysis -> 2-3s latency
+                            if is_sensitive:
+                                self._log(f"🛡️ 安全检查: 检测到敏感词，强制意图分析", "WARNING")
+                            else:
+                                self._log(f"🤔 意图模糊，进行智能分析", "INFO")
+                                
+                            intent_result = self.intent_adapter.analyze(text, current_app)
+                            intent_type = intent_result.get("type", "action")
+                            refined_content = intent_result.get("content", text)
+                            thought = intent_result.get("thought", "")
+                            
+                            # Safety Enforcer: If sensitive and analysis failed/timed out, BLOCK it.
+                            if is_sensitive and intent_type == "action":
+                                # Check for fallback indicators in thought
+                                if "timeout" in thought.lower() or "fallback" in thought.lower() or "failed" in thought.lower():
+                                    self._log(f"🚨 安全故障: 敏感指令分析失败/超时，执行熔断拦截", "ERROR")
+                                    intent_type = "block"
+                                    refined_content = f"安全系统连接超时，已拦截敏感操作：{text}。请检查网络后重试。"
+                            
+                            self._update_thought(f"Intent Type: {intent_type}\nThought: {thought}\nContent: {refined_content}")
                         if intent_type == "action":
                             self._update_status("ACTING")
                         
@@ -478,7 +528,7 @@ class SilverAgent:
                         elif error_type == "authentication":
                             # 认证错误，不能降级，需要修复配置
                             if self.agent_config.verbose:
-                                print("⚠️  认证错误，请检查 ASR 配置")
+                                self._log("认证错误，请检查 ASR 配置", "ERROR")
                             should_fallback = False
                         else:
                             # 其他错误，尝试文本输入降级
@@ -505,11 +555,11 @@ class SilverAgent:
                                                 self.fallback_manager.fallback_to_offline_mode(fallback_reason)
                                             )
                                             if self.agent_config.verbose:
-                                                print(f"✅ {fallback_msg}")
+                                                self._log(fallback_msg, "INFO")
                                             # 继续处理识别的文本（跳过后续错误处理）
                                     except Exception as offline_error:
                                         if self.agent_config.verbose:
-                                            print(f"⚠️  离线模式识别失败: {offline_error}")
+                                            self._log(f"离线模式识别失败: {offline_error}", "WARNING")
                                 
                                 # 如果离线模式失败，尝试备用提供商
                                 if not offline_success and fallback_mode == "alternative_provider":
@@ -518,7 +568,7 @@ class SilverAgent:
                                         self.fallback_manager.fallback_to_alternative_provider(current_provider)
                                     )
                                     if "已切换" in fallback_msg and self.agent_config.verbose:
-                                        print(f"💡 {fallback_msg}")
+                                        self._log(fallback_msg, "INFO")
                                         # 注意：切换提供商后需要重新初始化引擎，这里简化处理
                                 
                                 # 如果离线模式和备用提供商都失败，降级到文本输入
@@ -526,7 +576,7 @@ class SilverAgent:
                                     fallback_msg = asyncio.run(
                                         self.fallback_manager.fallback_to_text_input(fallback_reason)
                                     )
-                                    print(f"💡 {fallback_msg}")
+                                    self._log(fallback_msg, "INFO")
                             except Exception as fallback_error:
                                 logger.error(f"降级处理失败: {fallback_error}")
                                 if self.agent_config.verbose:
@@ -546,7 +596,7 @@ class SilverAgent:
                                     pass
                             
                             if self.agent_config.verbose:
-                                print("继续监听...\n")
+                                self._log("继续监听...", "INFO")
                             # 跳过后续文本处理
                             continue
                     
@@ -554,10 +604,16 @@ class SilverAgent:
                         # 恢复录音，继续监听下一句话
                         should_exit = False
                         try:
+                            # Wait a bit for TTS/Action to visually settle
+                            import time
+                            time.sleep(0.5)
+                            
                             recorder.start()
+                            self._log("任务执行完成，继续监听...", "INFO")
+                            self._update_status("LISTENING")
                         except Exception as e:
                             if self.agent_config.verbose:
-                                print(f"⚠️  恢复录音失败: {e}")
+                                self._log(f"恢复录音失败: {e}", "WARNING")
                             # 如果恢复失败，标记需要退出
                             should_exit = True
                     
@@ -568,21 +624,21 @@ class SilverAgent:
                 except StopIteration:
                     # 录音机停止（正常退出）
                     if self.agent_config.verbose:
-                        print("录音已停止\n")
+                        self._log("录音已停止", "INFO")
                     break
                 
                 except KeyboardInterrupt:
                     # 用户中断（Ctrl+C）
                     if self.agent_config.verbose:
-                        print("\n\n⚠️  用户中断，退出语音交互\n")
+                        self._log("用户中断，退出语音交互", "WARNING")
                     break
                 
                 except Exception as e:
                     # 其他异常
                     error_msg = self._handle_error(e)
                     if self.agent_config.verbose:
-                        print(f"❌ 发生错误: {error_msg}")
-                        print("继续监听...\n")
+                        self._log(f"发生错误: {error_msg}", "ERROR")
+                        self._log("继续监听...", "INFO")
                     
                     # 尝试恢复录音
                     try:
@@ -688,13 +744,21 @@ class SilverAgent:
             self._update_thought(response.thinking)
             
             # Geek Mode: Report token usage to console
-            if self.geek_console and hasattr(response, 'usage'):
-                usage = response.usage
-                if usage:
-                    prompt_tokens = getattr(usage, 'prompt_tokens', 0)
-                    completion_tokens = getattr(usage, 'completion_tokens', 0)
-                    if prompt_tokens > 0 or completion_tokens > 0:
-                        self.geek_console.update_token_usage(prompt_tokens, completion_tokens)
+            if self.geek_console:
+                # Report token usage
+                if hasattr(response, 'usage'):
+                    usage = response.usage
+                    if usage:
+                        prompt_tokens = getattr(usage, 'prompt_tokens', 0)
+                        completion_tokens = getattr(usage, 'completion_tokens', 0)
+                        if prompt_tokens > 0 or completion_tokens > 0:
+                            self.geek_console.update_token_usage(prompt_tokens, completion_tokens)
+                
+                # Report timing metrics
+                if hasattr(response, 'total_time') and response.total_time:
+                    self._log(f"模型推理耗时: {response.total_time:.2f}s", "INFO")
+                if hasattr(response, 'time_to_first_token') and response.time_to_first_token:
+                    self._log(f"首字延迟: {response.time_to_first_token:.2f}s", "INFO")
             
         except Exception as e:
             if self.agent_config.verbose:
@@ -896,10 +960,10 @@ class SilverAgent:
                         self.tts_engine.speak(tts_message, wait=False)
                     except Exception as e:
                         if self.agent_config.verbose:
-                            print(f"⚠️  TTS 播报失败: {e}")
+                            self._log(f"TTS 播报失败: {e}", "WARNING")
             except Exception as e:
                 if self.agent_config.verbose:
-                    print(f"⚠️  生成 TTS 消息失败: {e}")
+                    self._log(f"生成 TTS 消息失败: {e}", "WARNING")
         
         return friendly_message
 
