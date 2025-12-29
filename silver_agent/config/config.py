@@ -127,6 +127,33 @@ class ASRConfig:
                 self.senior_max_silence = val  # 同步更新本地录音超时
             except ValueError:
                 pass
+        
+        # 加载 SENIOR_MAX_SILENCE 环境变量（优先级更高）
+        if os.getenv("SENIOR_MAX_SILENCE"):
+            try:
+                val = int(os.getenv("SENIOR_MAX_SILENCE"))
+                self.senior_max_silence = val
+                print(f"✅ Loaded SENIOR_MAX_SILENCE from .env: {val}ms")
+            except ValueError:
+                pass
+        
+        # 加载 VAD_SENSITIVITY 环境变量
+        if os.getenv("VAD_SENSITIVITY"):
+            try:
+                val = int(os.getenv("VAD_SENSITIVITY"))
+                self.vad_sensitivity = val
+                print(f"✅ Loaded VAD_SENSITIVITY from .env: {val}")
+            except ValueError:
+                pass
+        
+        # 加载 SILENCE_THRESHOLD 环境变量
+        if os.getenv("SILENCE_THRESHOLD"):
+            try:
+                val = int(os.getenv("SILENCE_THRESHOLD"))
+                self.silence_threshold = val
+                print(f"✅ Loaded SILENCE_THRESHOLD from .env: {val}")
+            except ValueError:
+                pass
     
     def get_websocket_url(self) -> str:
         """获取WebSocket连接URL"""

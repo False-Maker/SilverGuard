@@ -1,12 +1,51 @@
-# SilverGuard 🛡️
+# SilverGuard v2.0 🛡️
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20HarmonyOS-lightgrey)]()
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![GLM-Realtime](https://img.shields.io/badge/GLM-Realtime-purple)](https://open.bigmodel.cn/)
 
-**SilverGuard** 是基于 **Open-AutoGLM** 构建的下一代智能手机代理系统。它不仅仅是一个自动化工具，更是一个具备**多模态感知**、**安全防护**和**情感交互**能力的智能助手。
+> **下一代智能手机代理系统** —— 懂老人、更懂开发者的 AI 助手。
 
-专为**老年辅助**场景设计，同时为开发者提供强大的**极客调试模式 (Geek Mode)**。
+**SilverGuard v2.0** 不仅仅是一个语音助手，它是一个基于 **GLM-Realtime** 和 **AutoGLM** 的全栈手机操控方案。它将最新的端到端语音技术与严谨的工程落地相结合，既为老年人提供温暖的陪伴，也为开发者提供极致透明的调试体验。
+
+---
+
+## ✨ 核心特色
+
+### 1. 🚀 极致响应 (Hybrid Architecture)
+我们采用了独特的 **"快慢双通道"** 架构，兼顾速度与智能：
+- **⚡ Fast Path (0ms 延迟)**: 对于 "返回"、"回到桌面"、"上滑" 等基础高频指令，绕过大模型直接本地执行，零等待。
+- **🧠 AI Reasoning**: 对于 "帮我点一份外卖" 等复杂任务，无缝切换至 GLM-Realtime 大模型进行深度推理和多步规划。
+
+### 2. 💻 可视化极客模式 (Geek Mode)
+专为开发者打造的 **Linear Console** 界面，让每一次交互都清晰可见。不再面对黑盒。
+
+- **🟩 绿色面板**: 实时显示用户的语音转录内容。
+- **🟦 青色面板**: AI 的最终回复内容。
+- **🟪 洋红面板**: 系统正在执行的手机操作指令。
+- **📝 线性日志**: 实时流动的系统日志，包含 VAD 状态、WebSocket 通信和错误追踪。
+
+> *终端效果预览：*
+> ```text
+> ╭────────────────── 👤 User Speaking ──────────────────╮
+> │ 打开拼多多                                           │
+> ╰──────────────────────────────────────────────────────╯
+> [10:23:45] 🚀 Fast Path Triggered
+> ╭────────────────── 📱 Action: Launch ─────────────────╮
+> │ Launching app 'com.xunmeng.pinduoduo'                │
+> ╰──────────────────────────────────────────────────────╯
+> [10:23:46] 🤖 AI Response: 已经为您打开了拼多多
+> ```
+
+### 3. 🛡️ 银发级安全防护 (Safety First)
+老年人是电信诈骗的高危人群。SilverGuard 内置了**双重安全锁**：
+- **高风险检测**: 自动识别 "转账"、"删除应用"、"验证码" 等敏感意图。
+- **强制确认机制**: 遇到高风险操作时，AI 会被强制挂起，必须由用户明确口头或物理确认（输入 `Y`）才能继续。
+
+### 4. 🔊 真实情感交互
+基于端到端 (End-to-End) 语音模型，支持：
+- **实时打断**: 你可以随时打断 AI 的说话，它会像真人一样立即停下并倾听。
+- **情绪感知**: 根据对话内容自动调整语气，或是温暖关怀，或是干练专业。
 
 ---
 
@@ -14,107 +53,58 @@
 
 ```mermaid
 graph TD
-    User((用户)) <--> |语音/文本| SilverAgent[SilverGuard Core]
+    User((用户)) <--> |实时语音流| RealtimeClient[GLM-Realtime Client]
     
     subgraph "SilverGuard Core"
-        VAD[VAD 语音活动检测]
-        Planner[智能规划器]
-        Safety[安全拦截层]
-        TUI[Geek TUI 终端]
+        RealtimeClient -- 意图分流 --> Router{Hybrid Router}
+        Router -- 简单指令 --> FastPath[本地快速通道]
+        Router -- 复杂任务 --> Planner[AI 规划器]
+        
+        Planner --> Safety[安全拦截层]
+        FastPath --> Executor[执行器]
+        Safety --> Executor
     end
     
-    SilverAgent --> |指令| PhoneAgent[Phone Action Layer]
-    
-    subgraph "Phone Action Layer"
-        Android[Android Driver]
-        iOS[iOS Driver]
-        Harmony[HarmonyOS Driver]
-    end
-    
-    PhoneAgent --> |ADB/WDA| Device[真机/模拟器]
-    Device --> |截图/XML| SilverAgent
+    Executor --> |ADB| Device[Android 设备]
+    Device --> |反馈| RealtimeClient
 ```
-
----
-
-## ✨ 核心特性详解
-
-### 1. 👵 老年友好 (Senior-Friendly)
-- **全语音交互**: 集成阿里云/OpenAI ASR，支持方言识别（需配置），无需打字。
-- **抗噪语音引擎 (VAD 2.0)**: 独创的 **4.0s 时光回溯缓冲** 与 **Extreme Safe Mode** 即使声音微弱或说话慢半拍，也能完整捕捉指令，彻底告别"听漏头、听丢尾"。
-- **安全拦截**: 自动识别转账、删除应用、发送敏感信息等高风险操作，强制二次确认。
-- **容错对话**: 当用户表述不清时，耐心引导确认，而非直接报错。
-
-### 2. 💻 极客模式 (Geek Mode)
-专为开发者打造的高性能调试环境。通过环境变量 `GEEK_MODE=1` 激活。
-
-- **Rich TUI 终端**: 左侧实时滚动日志，右侧显示 AI 思考过程 (Chain of Thought)。
-- **实时性能监控**: 底部状态栏显示 Token 消耗、预估成本和 VAD 状态。
-- **并行推理优化**: 在 AI 思考的同时预先抓取屏幕截图，将响应延迟降低 30%+。
-- **VAD 动态调优**: 支持运行时调整语音检测灵敏度 (`silence_threshold=150`) 和静音阈值 (`senior_max_silence=2000ms`)。
-
-### 3. 📱 全平台支持
-- **Android**: 完美支持 (基于 ADB)。
-- **iOS**: 支持 (需配置 WebDriverAgent)。
-- **HarmonyOS**: 实验性支持。
-
-### 4. 🧠 增强智能 (Enhanced Intelligence)
-- **Hybrid Fast Path**: 混合路由架构。对于"打开微信"等明确指令，**0ms 延迟**直通执行；对于复杂指令，自动无缝切换至大模型深度思考。
-- **通用应用启动 (Universal Launch)**: 打破预设限制。Agent 可利用 LLM 知识库，通过包名直接启动任何应用（如新安装的 App），无需人工配置映射。
-- **智能交互策略**: 内置针对时间滚轮、数字键盘等复杂控件的优化策略（自动优先使用 Tap 而非 Swipe），彻底解决操作死循环问题。
-- **Gemini 3.0 Ready**: 深度适配最新的 Gemini 3.0 Flash 模型，支持通过 `INTENT_TIMEOUT` 动态调整思考时间，适应云端推理延迟。
 
 ---
 
 ## 🚀 快速开始
 
-### 1. 安装
+### 1. 准备工作
+- **Python**: 3.10 或更高版本
+- **Android 设备**: 开启 USB 调试模式
+- **API Key**: 智谱 AI 开放平台的 API Key
+
+### 2. 安装
 ```bash
-# 克隆项目
 git clone https://github.com/your-repo/SilverGuard.git
 cd SilverGuard
-
-# 创建虚拟环境
-python -m venv venv
-# Windows: venv\Scripts\activate
-# Mac/Linux: source venv/bin/activate
-
-# 安装依赖
 pip install -r requirements.txt
 ```
 
-### 2. 配置
-复制模板文件并填入 API Key：
+### 3. 配置
+复制配置文件并填入 Key：
 ```bash
-cp .env.example .env
-# 编辑 .env 文件，填入 SILVER_AGENT_API_KEY 和 ALIYUN 配置
-```
-
-### 3. 连接设备
-确保您的手机已开启 USB 调试模式：
-```bash
-adb devices
-# 应显示: List of devices attached
-#          emulator-5554   device
+# Windows PowerShell
+copy .env.example .env
+# 打开 .env 填入 SILVER_AGENT_API_KEY
 ```
 
 ### 4. 启动
 ```bash
-# 语音交互模式 (推荐)
-python main.py --voice
-
-# 极客模式 (推荐开发者使用)
-# Windows PowerShell
-$env:GEEK_MODE="1"; python main.py --voice
+python main_v2.py
 ```
 
 ---
 
-## 📚 文档导航
+## 📚 更多文档
 
-- **[📚 完全指南 (GUIDE.md)](GUIDE.md)**: 包含详细安装步骤、环境配置、VAD 调优原理及故障排除。
-- **[⚡ 速查表 (CHEAT_SHEET.md)](CHEAT_SHEET.md)**: 常用命令、快捷键和 ADB 调试指令速查。
+- **[📖 完全指南 (GUIDE.md)](GUIDE.md)**: 详细的配置参数、调试技巧和故障排除。
+- **[⌨️ 开发文档](docs/)**: 如果您想参与贡献，请查阅开发文档。
 
 ## 📝 许可证
 
-基于 Apache 2.0 许可证发布。详见 [LICENSE](LICENSE) 文件。
+Apache 2.0 License

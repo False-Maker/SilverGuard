@@ -47,9 +47,10 @@ class ModelClient:
         config: Model configuration.
     """
 
-    def __init__(self, config: ModelConfig | None = None):
+    def __init__(self, config: ModelConfig | None = None, console: Any | None = None):
         self.config = config or ModelConfig()
         self.client = OpenAI(base_url=self.config.base_url, api_key=self.config.api_key)
+        self.console = console
 
     def request(self, messages: list[dict[str, Any]]) -> ModelResponse:
         """
@@ -110,7 +111,7 @@ class ModelClient:
                     if marker in buffer:
                         # Marker found, print everything before it
                         thinking_part = buffer.split(marker, 1)[0]
-                        if os.getenv("GEEK_MODE") != "1":
+                        if os.getenv("GEEK_MODE") != "1" and not self.console:
                             print(thinking_part, end="", flush=True)
                             print()  # Print newline after thinking is complete
                         in_action_phase = True
@@ -138,7 +139,7 @@ class ModelClient:
 
                 if not is_potential_marker:
                     # Safe to print the buffer
-                    if os.getenv("GEEK_MODE") != "1":
+                    if os.getenv("GEEK_MODE") != "1" and not self.console:
                         print(buffer, end="", flush=True)
                     buffer = ""
 
@@ -151,22 +152,24 @@ class ModelClient:
         # Print performance metrics
         if os.getenv("GEEK_MODE") != "1":
             lang = self.config.lang
-            print()
-            print("=" * 50)
-            print(f"⏱️  {get_message('performance_metrics', lang)}:")
-            print("-" * 50)
-            if time_to_first_token is not None:
+            if not self.console: 
+                print()
+                print("=" * 50)
+                print(f"⏱️  {get_message('performance_metrics', lang)}:")
+                print("-" * 50)
+                if time_to_first_token is not None:
+                    print(
+                        f"{get_message('time_to_first_token', lang)}: {time_to_first_token:.3f}s"
+                    )
+                if time_to_thinking_end is not None:
+                    print(
+                        f"{get_message('time_to_thinking_end', lang)}:        {time_to_thinking_end:.3f}s"
+                    )
                 print(
-                    f"{get_message('time_to_first_token', lang)}: {time_to_first_token:.3f}s"
+                    f"{get_message('total_inference_time', lang)}:          {total_time:.3f}s"
                 )
-            if time_to_thinking_end is not None:
-                print(
-                    f"{get_message('time_to_thinking_end', lang)}:        {time_to_thinking_end:.3f}s"
-                )
-            print(
-                f"{get_message('total_inference_time', lang)}:          {total_time:.3f}s"
-            )
-            print("=" * 50)
+                print("=" * 50)
+            # Else: could optionally log to debug or a detailed panel if needed, but for now suppress to keep UI clean
 
         return ModelResponse(
             thinking=thinking,

@@ -14,8 +14,6 @@ from .tingwu_asr import TingwuASRClient
 from .aliyun_asr_http import AliyunASRHTTPClient
 
 # 新的设计文档规范接口
-from .interface_v2 import VoiceInterface
-from .voice_interface_impl import SilverVoiceInterfaceV2
 from .models import (
     ASRProvider,
     ASRStrategy,

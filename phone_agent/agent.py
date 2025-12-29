@@ -11,6 +11,8 @@ from phone_agent.config import get_messages, get_system_prompt
 from phone_agent.device_factory import get_device_factory
 from phone_agent.model import ModelClient, ModelConfig
 from phone_agent.model.client import MessageBuilder
+from rich.panel import Panel
+from rich.text import Text
 
 
 @dataclass
@@ -67,11 +69,15 @@ class PhoneAgent:
         agent_config: AgentConfig | None = None,
         confirmation_callback: Callable[[str], bool] | None = None,
         takeover_callback: Callable[[str], None] | None = None,
+        console: Any | None = None,
+        safety_hook: Any | None = None,
     ):
         self.model_config = model_config or ModelConfig()
         self.agent_config = agent_config or AgentConfig()
+        self.console = console
+        self.safety_hook = safety_hook
 
-        self.model_client = ModelClient(self.model_config)
+        self.model_client = ModelClient(self.model_config, console=self.console)
         self.action_handler = ActionHandler(
             device_id=self.agent_config.device_id,
             confirmation_callback=confirmation_callback,
@@ -80,6 +86,7 @@ class PhoneAgent:
 
         self._context: list[dict[str, Any]] = []
         self._step_count = 0
+        self._original_task: str | None = None  # Store original task for safety checks
 
     def run(self, task: str) -> str:
         """
@@ -132,11 +139,15 @@ class PhoneAgent:
         """Reset the agent state for a new task."""
         self._context = []
         self._step_count = 0
+        self._original_task = None
 
     def _execute_step(
         self, user_prompt: str | None = None, is_first: bool = False
     ) -> StepResult:
         """Execute a single step of the agent loop."""
+        # Store original task on first step for safety checks
+        if is_first and user_prompt:
+            self._original_task = user_prompt
         self._step_count += 1
 
         # Capture current screen state
@@ -171,10 +182,22 @@ class PhoneAgent:
         # Get model response
         try:
             msgs = get_messages(self.agent_config.lang)
-            print("\n" + "=" * 50)
-            print(f"💭 {msgs['thinking']}:")
-            print("-" * 50)
+            if self.console and hasattr(self.console, 'print_thought'):
+                pass # Don't print generic "Thinking..." header in linear mode to save space
+            else:
+                print("\n" + "=" * 50)
+                print(f"💭 {msgs['thinking']}:")
+                print("-" * 50)
+            
             response = self.model_client.request(self._context)
+            
+            if self.console and hasattr(response, 'thinking') and response.thinking:
+                if hasattr(self.console, 'print_thought'):
+                     self.console.print_thought(response.thinking)
+                else:
+                     self.console.log(response.thinking, "info")
+
+
         except Exception as e:
             if self.agent_config.verbose:
                 traceback.print_exc()
@@ -196,14 +219,42 @@ class PhoneAgent:
 
         if self.agent_config.verbose:
             # Print thinking process
-            print("-" * 50)
-            print(f"🎯 {msgs['action']}:")
-            print(json.dumps(action, ensure_ascii=False, indent=2))
-            print("=" * 50 + "\n")
+            if self.console:
+                action_type = action.get("action", "Unknown")
+                action_details = ", ".join([f"{k}={v}" for k, v in action.items() if k != "_metadata" and k != "action"])
+                if hasattr(self.console, 'print_action'):
+                    self.console.print_action(action_type, action_details)
+                else:
+                    self.console.log(f"Action: {action_type} - {action_details}", "info")
+            else:
+                print("-" * 50)
+                print(f"🎯 {msgs['action']}:")
+                print(json.dumps(action, ensure_ascii=False, indent=2))
+                print("=" * 50 + "\n")
 
         # Remove image from context to save space
         self._context[-1] = MessageBuilder.remove_images_from_message(self._context[-1])
 
+        # Safety Layer: Check for high-risk operations before execution
+        # Check both the action dictionary and the original user task
+        if self.safety_hook:
+            # Combine action and original task for more comprehensive risk detection
+            safety_check_data = {
+                "action": action,
+                "user_prompt": self._original_task or "",
+                "thinking": response.thinking if hasattr(response, 'thinking') else "",
+            }
+            is_high_risk, is_confirmed = self.safety_hook.check_high_risk_operation(safety_check_data)
+            if is_high_risk and not is_confirmed:
+                # User rejected the operation
+                return StepResult(
+                    success=False,
+                    finished=True,
+                    action=action,
+                    thinking=response.thinking if hasattr(response, 'thinking') else "",
+                    message="操作已被用户取消",
+                )
+        
         # Execute action
         try:
             result = self.action_handler.execute(

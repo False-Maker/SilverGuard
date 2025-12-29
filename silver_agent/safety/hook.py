@@ -68,7 +68,7 @@ class SafetyHook:
         Check if operation is high-risk and request confirmation if needed.
 
         Args:
-            action: Action dictionary to check.
+            action: Action dictionary or safety check data to check.
 
         Returns:
             Tuple of (is_high_risk, is_confirmed).
@@ -79,6 +79,7 @@ class SafetyHook:
             return (False, True)
 
         # Log safety event
+        self.logger.warning(f"🛡️ High-risk operation detected: {risk_type}")
         self._log_safety_event(action, risk_type, "intercepted")
 
         # Request confirmation
@@ -86,8 +87,10 @@ class SafetyHook:
         is_confirmed = self.request_human_confirmation(message)
 
         if is_confirmed:
+            self.logger.info(f"✅ User confirmed {risk_type} operation")
             self._log_safety_event(action, risk_type, "confirmed")
         else:
+            self.logger.warning(f"❌ User rejected {risk_type} operation")
             self._log_safety_event(action, risk_type, "rejected")
 
         return (True, is_confirmed)
@@ -276,6 +279,10 @@ class SafetyHook:
             "payment": "检测到支付操作，请确认是否继续？",
             "transfer": "检测到转账操作，请确认是否继续？",
             "deletion": "检测到删除操作，请确认是否继续？",
+            "account": "检测到账户相关操作（注销/删除账户），请确认是否继续？",
+            "password": "检测到密码相关操作，请确认是否继续？",
+            "verification": "检测到验证码相关操作，请确认是否继续？",
+            "location": "检测到位置/定位相关操作，请确认是否继续？",
         }
         return messages.get(risk_type, "检测到高风险操作，请确认是否继续？")
 

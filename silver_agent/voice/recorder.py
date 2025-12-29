@@ -50,10 +50,18 @@ class VoiceRecorder:
                 - senior_max_silence: 最大静默时间（毫秒，默认 1200）
         """
         self.config = config
-        self.sample_rate = getattr(config, "sample_rate", 16000)
-        self.channels = getattr(config, "channels", 1)
-        self.chunk_size = getattr(config, "chunk_size", 1024)
-        self.max_silence_ms = getattr(config, "senior_max_silence", 1200)
+        
+        # Smart config reading: support both ASRConfig and SilverConfig
+        # If SilverConfig is passed, use asr_config; otherwise use config directly
+        asr_cfg = getattr(config, 'asr_config', config)
+        
+        self.sample_rate = getattr(asr_cfg, "sample_rate", 16000)
+        self.channels = getattr(asr_cfg, "channels", 1)
+        self.chunk_size = getattr(asr_cfg, "chunk_size", 1024)
+        self.max_silence_ms = getattr(asr_cfg, "senior_max_silence", 1200)
+        
+        # Log the actual value being used for debugging
+        logger.info(f"🎙️  Silence timeout: {self.max_silence_ms}ms")
         
         # 音频流
         self._stream: Optional[sd.InputStream] = None
@@ -64,7 +72,7 @@ class VoiceRecorder:
         self._audio_queue: queue.Queue = queue.Queue(maxsize=100)
         
         # VAD 检测器
-        vad_sensitivity = getattr(config, "vad_sensitivity", 1)  # Geek Mode: configurable sensitivity
+        vad_sensitivity = getattr(asr_cfg, "vad_sensitivity", 3)  # Max sensitivity (3) for best detection
         if WEBRTCVAD_AVAILABLE:
             # 使用配置的敏感度 (0-3, default 1)
             self._vad = webrtcvad.Vad(vad_sensitivity)
@@ -74,13 +82,27 @@ class VoiceRecorder:
             logger.warning("VAD 不可用，将使用简单的音量检测")
         
         # Geek Mode: configurable volume threshold
-        self._silence_threshold = getattr(config, "silence_threshold", 500)
+        self._silence_threshold = getattr(asr_cfg, "silence_threshold", 200)  # Lowered to 200 for better sensitivity
         logger.info(f"Volume threshold set to {self._silence_threshold}")
         
         # 状态跟踪
         self._is_speaking = False
         self._silence_start_time: Optional[float] = None
         self._last_speech_time: Optional[float] = None
+        
+        # Real-time Stream Callback (for v2.0 WebSocket)
+        self._stream_callback: Optional[Callable[[bytes], None]] = None
+        
+        # Speech Start Callback (for barge-in detection)
+        self._speech_start_callback: Optional[Callable[[], None]] = None
+
+    def set_stream_callback(self, callback: Callable[[bytes], None]):
+        """Set a callback to receive raw audio chunks in real-time."""
+        self._stream_callback = callback
+    
+    def set_speech_start_callback(self, callback: Callable[[], None]):
+        """Set a callback that fires when speech starts (for barge-in detection)."""
+        self._speech_start_callback = callback
 
     def start(self) -> None:
         """
@@ -226,6 +248,13 @@ class VoiceRecorder:
                         # Prepend the pre-trigger buffer to capture the start of speech
                         current_buffer.extend(pre_trigger_buffer)
                         self._is_speaking = True
+                        
+                        # Fire speech_start_callback (for barge-in detection)
+                        if self._speech_start_callback:
+                            try:
+                                self._speech_start_callback()
+                            except Exception as ex:
+                                logger.error(f"Speech start callback error: {ex}")
                     
                     # 将音频块添加到缓冲区
                     current_buffer.append(audio_chunk)
@@ -305,6 +334,13 @@ class VoiceRecorder:
             
             audio_bytes = in_data.tobytes()
             
+            # 2.5 Real-time Stream Callback (v2.0)
+            if self._stream_callback:
+                try:
+                    self._stream_callback(audio_bytes)
+                except Exception as ex:
+                    logger.error(f"Stream callback failed: {ex}")
+
             # 3. 将数据放入队列（处理 queue.Full）
             try:
                 self._audio_queue.put_nowait(audio_bytes)
@@ -351,8 +387,10 @@ class VoiceRecorder:
             
             try:
                 # webrtcvad 需要 16kHz, 16-bit, 单声道，30ms 帧
+                # WebRTC VAD considers 'speech-like' features, not just volume.
                 is_speech = self._vad.is_speech(audio_data, self.sample_rate)
                 return is_speech
+                
             except Exception as e:
                 logger.debug(f"VAD 检测失败，回退到音量检测: {e}")
                 # 回退到音量检测
